@@ -228,8 +228,8 @@ function renderFaqItem(f, idx) {
 function renderLocationCard(loc, idx) {
   const tagPrefix = loc.tagline || `Lokasi ${idx + 1}`;
   const days = loc.days_label || 'Senin – Minggu';
-  const open = loc.open_time || '09.00';
-  const close = loc.close_time || '20.00';
+  const open = loc.open_time || '08.00';
+  const close = loc.close_time || '21.00';
   const amenities = Array.isArray(loc.amenities) && loc.amenities.length
     ? loc.amenities
     : [
@@ -589,8 +589,8 @@ ${itemsHtml}
 function renderLocationBigCard(loc, idx) {
   const tagPrefix = loc.tagline || `Lokasi ${idx + 1}`;
   const days = loc.days_label || 'Senin – Minggu';
-  const open = loc.open_time || '09.00';
-  const close = loc.close_time || '20.00';
+  const open = loc.open_time || '08.00';
+  const close = loc.close_time || '21.00';
   const amenities = Array.isArray(loc.amenities) && loc.amenities.length
     ? loc.amenities
     : [
@@ -700,7 +700,7 @@ async function prerenderLokasiPage(html, locations) {
     image: `${SITE_URL}/logo-7summits-mark.png`,
     address: { '@type': 'PostalAddress', streetAddress: l.address || '', addressLocality: 'Bandung', addressRegion: 'Jawa Barat', addressCountry: 'ID' },
     telephone: l.phone || '+6281121114410',
-    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: l.open_time || '09:00', closes: l.close_time || '20:00' }],
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: l.open_time || '08:00', closes: l.close_time || '21:00' }],
     priceRange: 'Rp75.000 - Rp1.000.000'
   }));
   html = injectBeforeClose(html, 'head', businessLd.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`).join('\n'));
@@ -725,7 +725,7 @@ function buildProductFaqs({ cleaned, kat, harga, brand, name, cabang, available 
     { q: `Berapa harga sewa ${cleaned} di Bandung?`, a: `Sewa ${cleaned} di <strong>7summits Camera Bandung</strong> adalah <strong>Rp ${fmt(harga)}/hari</strong>. Dengan promo 3 hari bayar 2 hari, total 3 hari hanya <strong>Rp ${fmt(harga3)}</strong> — hemat ~33% vs sewa harian biasa.` },
     { q: `Apa saja syarat sewa ${cleaned}?`, a: `Cukup <strong>KTP aktif + KTP penjamin</strong> (kerabat dekat) + foto selfie dengan KTP. Tidak perlu rekening bank, tidak perlu deposit besar. Untuk gear premium di atas Rp 500rb/hari, deposit menyesuaikan harga unit.` },
     { q: `Bisakah ${cleaned} diantar ke lokasi shoot?`, a: `Bisa. Tersedia antar-jemput via ojek online di area Bandung Kota (ongkos sesuai jarak). Pickup mandiri di lokasi <strong>Cisaranten</strong> atau <strong>Sriwijaya</strong> gratis. Hubungi WhatsApp untuk koordinasi antar.` },
-    { q: `Bagaimana cara booking ${cleaned}?`, a: `Tiga cara: (1) Booking online di <a href="https://app.7summitscamera.com">app.7summitscamera.com</a> — pilih tanggal, langsung konfirm. (2) Tambah ke <strong>Daftar Inquiry</strong> dan submit via WhatsApp untuk konsultasi dulu. (3) Walk-in ke lokasi (jam buka 09:00–20:00 WIB, 7 hari/minggu). Tim respon < 30 menit di jam kerja.` }
+    { q: `Bagaimana cara booking ${cleaned}?`, a: `Tiga cara: (1) Booking online di <a href="https://app.7summitscamera.com">app.7summitscamera.com</a> — pilih tanggal, langsung konfirm. (2) Tambah ke <strong>Daftar Inquiry</strong> dan submit via WhatsApp untuk konsultasi dulu. (3) Walk-in ke lokasi (jam buka 08:00–21:00 WIB, 7 hari/minggu). Tim respon < 30 menit di jam kerja.` }
   ];
 
   // Category-specific questions
