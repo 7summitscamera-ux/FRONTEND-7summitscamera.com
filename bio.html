@@ -59,6 +59,7 @@ h1{font-size:22px;font-weight:800;letter-spacing:.02em;margin-top:16px}
 .btn.hl .st{color:rgba(255,255,255,.72)}
 .btn.hl .ar{color:rgba(255,255,255,.8)}
 .btn.hl .ic{background:var(--green);color:var(--ink)}
+.notice{margin:-8px 0 16px;padding:10px 14px;border-radius:12px;background:rgba(240,104,36,.08);border:1px solid rgba(240,104,36,.22);color:#9a3d10;font-size:12.5px;text-align:center;line-height:1.4}
 .foot{margin-top:auto;padding-top:36px;text-align:center;font-size:12px;color:var(--ink-4)}
 .foot a{color:var(--ink-3);text-decoration:none;font-weight:600}
 .foot a:hover{text-decoration:underline}
@@ -75,12 +76,14 @@ h1{font-size:22px;font-weight:800;letter-spacing:.02em;margin-top:16px}
 
   <!-- Fallback buttons: shown instantly and kept if the live config can't be loaded.
        The live list (edited from LENS → Market → Link-in-Bio) replaces these. -->
+  <p class="notice" id="closed-notice" hidden></p>
+
   <nav class="links" id="links" aria-label="Link utama">
     <a class="btn ic-booking hl" data-key="booking" href="https://app.7summitscamera.com/"><span class="ic"></span><span class="tx"><span class="lb">Booking Online Sekarang</span><span class="st">Cek stok &amp; booking langsung 24 jam</span></span><span class="ar">›</span></a>
-    <a class="btn ic-whatsapp" data-key="wa-cisaranten" href="https://wa.me/6281121114410?text=Halo%207Summits%20Camera%20Cisaranten%20%F0%9F%91%8B%20Saya%20lihat%20dari%20Instagram%2C%20mau%20tanya%20ketersediaan%20alat%20untuk%20tanggal%20%E2%80%A6"><span class="ic"></span><span class="tx"><span class="lb">Chat WA Cisaranten</span><span class="st">Admin cabang Cisaranten</span></span><span class="ar">›</span></a>
-    <a class="btn ic-whatsapp" data-key="wa-sriwijaya" href="https://wa.me/6281111120977?text=Halo%207Summits%20Camera%20Sriwijaya%20%F0%9F%91%8B%20Saya%20lihat%20dari%20Instagram%2C%20mau%20tanya%20ketersediaan%20alat%20untuk%20tanggal%20%E2%80%A6"><span class="ic"></span><span class="tx"><span class="lb">Chat WA Sriwijaya</span><span class="st">Admin cabang Sriwijaya</span></span><span class="ar">›</span></a>
-    <a class="btn ic-maps" data-key="maps-cisaranten" href="https://maps.google.com/?q=7SUMMITS+CAMERA+Cisaranten+Bandung"><span class="ic"></span><span class="tx"><span class="lb">Lokasi Cisaranten</span><span class="st">Buka di Google Maps</span></span><span class="ar">›</span></a>
-    <a class="btn ic-maps" data-key="maps-sriwijaya" href="https://maps.google.com/?q=7SUMMITS+CAMERA+Sriwijaya+Bandung"><span class="ic"></span><span class="tx"><span class="lb">Lokasi Sriwijaya</span><span class="st">Buka di Google Maps</span></span><span class="ar">›</span></a>
+    <a class="btn ic-whatsapp" data-key="wa-cisaranten" data-cabang="cisaranten" href="https://wa.me/6281121114410?text=Halo%207Summits%20Camera%20Cisaranten%20%F0%9F%91%8B%20Saya%20lihat%20dari%20Instagram%2C%20mau%20tanya%20ketersediaan%20alat%20untuk%20tanggal%20%E2%80%A6"><span class="ic"></span><span class="tx"><span class="lb">Chat WA Cisaranten</span><span class="st">Admin cabang Cisaranten</span></span><span class="ar">›</span></a>
+    <a class="btn ic-whatsapp" data-key="wa-sriwijaya" data-cabang="sriwijaya" href="https://wa.me/6281111120977?text=Halo%207Summits%20Camera%20Sriwijaya%20%F0%9F%91%8B%20Saya%20lihat%20dari%20Instagram%2C%20mau%20tanya%20ketersediaan%20alat%20untuk%20tanggal%20%E2%80%A6"><span class="ic"></span><span class="tx"><span class="lb">Chat WA Sriwijaya</span><span class="st">Admin cabang Sriwijaya</span></span><span class="ar">›</span></a>
+    <a class="btn ic-maps" data-key="maps-cisaranten" data-cabang="cisaranten" href="https://maps.google.com/?q=7SUMMITS+CAMERA+Cisaranten+Bandung"><span class="ic"></span><span class="tx"><span class="lb">Lokasi Cisaranten</span><span class="st">Buka di Google Maps</span></span><span class="ar">›</span></a>
+    <a class="btn ic-maps" data-key="maps-sriwijaya" data-cabang="sriwijaya" href="https://maps.google.com/?q=7SUMMITS+CAMERA+Sriwijaya+Bandung"><span class="ic"></span><span class="tx"><span class="lb">Lokasi Sriwijaya</span><span class="st">Buka di Google Maps</span></span><span class="ar">›</span></a>
   </nav>
 
   <footer class="foot">
@@ -89,13 +92,14 @@ h1{font-size:22px;font-weight:800;letter-spacing:.02em;margin-top:16px}
   </footer>
 </main>
 
+<script src="/track.js" data-site="bio" defer></script>
 <script>
 (function () {
-  // LENS (booking.7summitscamera.com) Supabase — public anon key; access is limited by RLS
-  // (read active button config, log events only through the log_link_bio_event RPC).
+  // Live button config + opening hours from LENS (Market → Link-in-Bio).
+  // Public anon key: RLS allows reading these two tables only.
   var SB_URL = "https://qcaslqhmdsiaotixkvsm.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjYXNscWhtZHNpYW90aXhrdnNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4MTc3NDksImV4cCI6MjA5MTM5Mzc0OX0.xfhTCAqVby_9kYa04ZllMXzCjhKRqdajl9zKjGsJxEs";
-  var H = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" };
+  var H = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY };
 
   var ICONS = {
     whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.49A11.3 11.3 0 0 0 12.04.67C5.77.67.67 5.77.67 12.03c0 2 .52 3.96 1.52 5.68L.57 23.33l5.75-1.51a11.33 11.33 0 0 0 5.72 1.46h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03z"/></svg>',
@@ -106,6 +110,7 @@ h1{font-size:22px;font-weight:800;letter-spacing:.02em;margin-top:16px}
   };
 
   var list = document.getElementById("links");
+  var notice = document.getElementById("closed-notice");
 
   function paintIcons() {
     var items = list.querySelectorAll(".btn");
@@ -117,44 +122,6 @@ h1{font-size:22px;font-weight:800;letter-spacing:.02em;margin-top:16px}
   }
   paintIcons();
 
-  // ---- visitor context ----
-  var ua = navigator.userAgent || "";
-  var device = /iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i.test(ua) ? "tablet" : /Mobi|iPhone|iPod|Android/i.test(ua) ? "mobile" : "desktop";
-  var inApp = /Instagram/i.test(ua) ? "instagram" : /FBAN|FBAV|FB_IAB/i.test(ua) ? "facebook" : /musical_ly|TikTok|Bytedance/i.test(ua) ? "tiktok" : null;
-  var qs = new URLSearchParams(location.search);
-  // Short aliases (?s=wa, ?s=tiktok …) keep shared links short; full utm_* also works.
-  var utm = {
-    p_utm_source: qs.get("utm_source") || qs.get("s"),
-    p_utm_medium: qs.get("utm_medium"),
-    p_utm_campaign: qs.get("utm_campaign") || qs.get("c"),
-    p_utm_content: qs.get("utm_content")
-  };
-  var sid;
-  try {
-    sid = sessionStorage.getItem("lb_sid");
-    if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("lb_sid", sid); }
-  } catch (e) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); }
-
-  function track(type, key) {
-    var body = {
-      p_event_type: type, p_button_key: key || null, p_session_id: sid,
-      p_referrer: document.referrer || null, p_device: device, p_in_app: inApp
-    };
-    for (var k in utm) body[k] = utm[k] || null;
-    try {
-      fetch(SB_URL + "/rest/v1/rpc/log_link_bio_event", {
-        method: "POST", headers: H, body: JSON.stringify(body), keepalive: true, mode: "cors"
-      }).catch(function () {});
-    } catch (e) {}
-  }
-
-  // Click tracking (delegated, so it also covers buttons rendered from the live config).
-  list.addEventListener("click", function (ev) {
-    var a = ev.target.closest && ev.target.closest("a[data-key]");
-    if (a) track("click", a.getAttribute("data-key"));
-  });
-
-  // ---- live button config from LENS ----
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -168,26 +135,56 @@ h1{font-size:22px;font-weight:800;letter-spacing:.02em;margin-top:16px}
     }
     return /^https:\/\//i.test(b.url || "") ? b.url : null;
   }
-  function render(buttons) {
+  // Minutes since midnight in WIB (UTC+7, no DST).
+  function wibMinutes(d) { return (d.getUTCHours() * 60 + d.getUTCMinutes() + 420) % 1440; }
+  function toMin(t) { var p = String(t || "").split(":"); return Number(p[0]) * 60 + Number(p[1] || 0); }
+
+  function render(buttons, settings) {
+    var now = new Date();
+    var open = true;
+    if (settings && settings.open_time && settings.close_time) {
+      var m = wibMinutes(now);
+      open = m >= toMin(settings.open_time) && m < toMin(settings.close_time);
+    }
+    var visible = buttons.filter(function (b) {
+      if (b.starts_at && new Date(b.starts_at) > now) return false;
+      if (b.ends_at && new Date(b.ends_at) <= now) return false;
+      if (b.visibility === "open_hours" && !open) return false;
+      if (b.visibility === "closed_hours" && open) return false;
+      return !!hrefOf(b);
+    });
+    if (!open) {
+      // pinned buttons first outside opening hours (stable otherwise)
+      visible = visible.filter(function (b) { return b.pin_when_closed; })
+        .concat(visible.filter(function (b) { return !b.pin_when_closed; }));
+      if (settings && settings.closed_notice && notice) { notice.textContent = settings.closed_notice; notice.hidden = false; }
+    }
+    if (!visible.length) return;
     var html = "";
-    for (var i = 0; i < buttons.length; i++) {
-      var b = buttons[i], href = hrefOf(b);
-      if (!href) continue;
+    for (var i = 0; i < visible.length; i++) {
+      var b = visible[i];
       var icon = ICONS[b.icon] ? b.icon : "link";
-      html += '<a class="btn ic-' + icon + (b.highlight ? " hl" : "") + '" data-key="' + esc(b.key) + '" href="' + esc(href) + '">' +
+      html += '<a class="btn ic-' + icon + (b.highlight ? " hl" : "") + '" data-key="' + esc(b.key) + '"' +
+        (b.cabang ? ' data-cabang="' + esc(b.cabang) + '"' : "") + ' href="' + esc(hrefOf(b)) + '">' +
         '<span class="ic"></span><span class="tx"><span class="lb">' + esc(b.label) + "</span>" +
         (b.subtitle ? '<span class="st">' + esc(b.subtitle) + "</span>" : "") +
         '</span><span class="ar">›</span></a>';
     }
-    if (html) { list.innerHTML = html; paintIcons(); }
+    list.innerHTML = html;
+    paintIcons();
   }
 
-  fetch(SB_URL + "/rest/v1/link_bio_buttons?select=key,label,subtitle,type,icon,wa_number,wa_message,url,highlight&is_active=eq.true&order=sort_order.asc", { headers: H })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rows) { if (rows && rows.length) render(rows); })
-    .catch(function () {});
-
-  track("view");
+  function getJson(path) {
+    return fetch(SB_URL + "/rest/v1/" + path, { headers: H })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  Promise.all([
+    getJson("link_bio_buttons?select=key,label,subtitle,type,icon,cabang,wa_number,wa_message,url,highlight,starts_at,ends_at,visibility,pin_when_closed&is_active=eq.true&order=sort_order.asc"),
+    getJson("link_bio_settings?select=open_time,close_time,closed_notice&id=eq.1")
+  ]).then(function (r) {
+    if (r[0] && r[0].length) render(r[0], r[1] && r[1][0]);
+  });
 })();
 </script>
 </body>

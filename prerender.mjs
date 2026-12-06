@@ -26,7 +26,7 @@ const OUT = 'dist';
 
 const COPY_FILES = [
   'design-system.css','article.css','area.css','auth.css',
-  'components.js','cart.js','branding-loader.js','auth.js',
+  'components.js','cart.js','branding-loader.js','auth.js','track.js',
   'logo-7summits.png','logo-7summits-mark.png','vercel.json',
   'robots.txt','ads.txt','sitemap.xml','migrations.sql','auth-migration.sql','deploy-hook-migration.sql',
   'locations-amenities-migration.sql','faq-categories-migration.sql','stats-brands-migration.sql',
@@ -942,6 +942,25 @@ async function prerenderPdp(template, p, enrich, allProduk, enrichMap) {
 // ============================================================================
 // MAIN
 // ============================================================================
+// Pages that must not be tracked (internal) or that load the tracker themselves.
+const TRACKER_SKIP = new Set(['admin.html', 'login.html', 'bio.html']);
+const TRACKER_TAG = '<script src="/track.js" defer></script>';
+
+async function injectTracker(dir, rel = '') {
+  let count = 0;
+  for (const ent of await fs.readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, ent.name);
+    const relPath = rel ? `${rel}/${ent.name}` : ent.name;
+    if (ent.isDirectory()) { count += await injectTracker(full, relPath); continue; }
+    if (!ent.name.endsWith('.html') || TRACKER_SKIP.has(relPath)) continue;
+    const html = await fs.readFile(full, 'utf8');
+    if (html.includes('/track.js') || !html.includes('</head>')) continue;
+    await fs.writeFile(full, html.replace('</head>', `${TRACKER_TAG}\n</head>`));
+    count++;
+  }
+  return count;
+}
+
 async function main() {
   console.log('▶ 7summits prerender starting...');
   const t0 = Date.now();
@@ -1051,6 +1070,10 @@ async function main() {
     await fs.writeFile(path.join(OUT, 'sitemap.xml'), sitemap);
     console.log(`  ↳ updated sitemap.xml with ${seenSlugs.size} product URLs`);
   } catch (e) { console.warn(`⚠ sitemap update skipped: ${e.message}`); }
+
+  // 11. First-party analytics: add /track.js to every public page
+  const injected = await injectTracker(OUT);
+  console.log(`  ↳ analytics tracker added to ${injected} pages`);
 
   console.log(`✓ Prerender done in ${((Date.now() - t0) / 1000).toFixed(2)}s`);
 }
