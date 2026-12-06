@@ -34,7 +34,7 @@ const COPY_FILES = [
 ];
 const COPY_HTML_AS_IS = [
   'admin.html','panduan.html','promo.html','syarat.html','privasi.html','tentang.html',
-  'glosarium.html','sewa-vs-beli.html','404.html','login.html'
+  'glosarium.html','sewa-vs-beli.html','404.html','login.html','bio.html'
   // faq, lokasi, sriwijaya, cisaranten get prerendered separately
 ];
 const COPY_DIRS = ['panduan','area','layanan','vs','img'];
