@@ -2835,14 +2835,14 @@ function lokCollectAmenities(){
   return out;
 }
 function lokOpen(id){
-  const l = id ? _loks.find(x=>x.id===id) : { branch_name:'', slug:'', tagline:'', address:'', open_time:'09.00', close_time:'20.00', days_label:'Senin – Minggu', phone:'', whatsapp_url:'', maps_url:'', sort_order:0, is_active:true, amenities:[{icon:'🛵',text:'Tersedia antar via ojek online'},{icon:'🅿',text:'Parkir tersedia'}] };
+  const l = id ? _loks.find(x=>x.id===id) : { branch_name:'', slug:'', tagline:'', address:'', open_time:'08.00', close_time:'21.00', days_label:'Senin – Minggu', phone:'', whatsapp_url:'', maps_url:'', sort_order:0, is_active:true, amenities:[{icon:'🛵',text:'Tersedia antar via ojek online'},{icon:'🅿',text:'Parkir tersedia'}] };
   $('lok-id').value = l.id || '';
   $('lok-name').value = l.branch_name || '';
   $('lok-slug').value = l.slug || '';
   $('lok-tagline').value = l.tagline || '';
   $('lok-addr').value = l.address || '';
-  $('lok-open').value = l.open_time || '09.00';
-  $('lok-close').value = l.close_time || '20.00';
+  $('lok-open').value = l.open_time || '08.00';
+  $('lok-close').value = l.close_time || '21.00';
   $('lok-days').value = l.days_label || 'Senin – Minggu';
   $('lok-phone').value = l.phone || '';
   $('lok-wa').value = l.whatsapp_url || '';
@@ -2859,8 +2859,8 @@ async function lokSave(){
     slug: $('lok-slug').value.trim() || null,
     tagline: $('lok-tagline').value || null,
     address: $('lok-addr').value || null,
-    open_time: $('lok-open').value || '09.00',
-    close_time: $('lok-close').value || '20.00',
+    open_time: $('lok-open').value || '08.00',
+    close_time: $('lok-close').value || '21.00',
     days_label: $('lok-days').value || 'Senin – Minggu',
     phone: $('lok-phone').value || null,
     whatsapp_url: $('lok-wa').value || null,
