@@ -13,7 +13,7 @@ const SB_URL = process.env.LENS_SUPABASE_URL || 'https://qcaslqhmdsiaotixkvsm.su
 const SB_KEY = process.env.LENS_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjYXNscWhtZHNpYW90aXhrdnNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4MTc3NDksImV4cCI6MjA5MTM5Mzc0OX0.xfhTCAqVby_9kYa04ZllMXzCjhKRqdajl9zKjGsJxEs';
 const SALT = process.env.ANALYTICS_SALT || '7summits-analytics';
 
-const BOT_RE = /bot|crawl|spider|slurp|preview|facebookexternalhit|facebot|embedly|whatsapp\/|telegrambot|discordbot|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl|wget|python-requests|axios|node-fetch|go-http/i;
+const BOT_RE = /bot|crawl|spider|slurp|preview|facebookexternalhit|facebot|embedly|whatsapp\/|telegrambot|discordbot|headless|phantom|puppeteer|playwright|selenium|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl|wget|python-requests|axios|node-fetch|go-http/i;
 const ALLOWED_ORIGIN = /^https?:\/\/((www\.)?7summitscamera\.com|[a-z0-9-]+\.vercel\.app|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/i;
 
 const FIELDS = [
