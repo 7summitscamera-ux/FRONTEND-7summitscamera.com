@@ -8,6 +8,12 @@
  */
 (function () {
   if (window.__sc7track) return;
+  // ---- bot filter: automation / headless / crawlers never send anything ----
+  var nav = navigator;
+  var UA0 = nav.userAgent || '';
+  if (nav.webdriver || /bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|lighthouse|pagespeed|preview|python|curl|wget/i.test(UA0)
+    || (nav.languages && nav.languages.length === 0) || !window.screen || !screen.width || !screen.height
+    || location.protocol === 'file:' || document.prerendering) return;
   var script = document.currentScript;
   var SITE = (script && script.getAttribute('data-site')) || 'web';
   var ENDPOINT = '/api/t';
@@ -16,6 +22,7 @@
   var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFjYXNscWhtZHNpYW90aXhrdnNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU4MTc3NDksImV4cCI6MjA5MTM5Mzc0OX0.xfhTCAqVby_9kYa04ZllMXzCjhKRqdajl9zKjGsJxEs';
   var WA_CABANG = { '6281121114410': 'cisaranten', '6281111120977': 'sriwijaya' };
   var SESSION_MS = 30 * 60 * 1000;
+  var confirmed = false; // set by the human gate at the bottom
 
   // ---- storage helpers (private mode safe) ----
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -109,16 +116,22 @@
     return null;
   }
 
+  // Button title only: data-label / aria-label / title / .lb child, else visible text
+  // without subtitles' arrows ("Chat WA Cisaranten", not "Chat WA Cisaranten Admin … ›").
   function labelOf(el) {
     if (!el) return null;
-    var t = (el.getAttribute && (el.getAttribute('aria-label') || el.getAttribute('title'))) || el.innerText || el.textContent || '';
-    return t.replace(/\s+/g, ' ').trim().slice(0, 120) || null;
+    var attr = el.getAttribute && (el.getAttribute('data-label') || el.getAttribute('aria-label') || el.getAttribute('title'));
+    var lb = !attr && el.querySelector && el.querySelector('.lb, [data-label-text]');
+    var t = attr || (lb && (lb.innerText || lb.textContent)) || el.innerText || el.textContent || '';
+    t = t.replace(/[\u203A\u00BB\u2192\u279C\u276F>]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return t.slice(0, 120) || null;
   }
 
   var lastCta = { href: '', at: 0 };
   function trackCta(href, el, key) {
     var c = classify(href) || (key ? { type: 'other' } : null); // keyed links (bio) are always tracked
     if (!c) return;
+    if (!confirmed) human(); // a click is a human signal; count the view first
     var now = Date.now();
     if (lastCta.href === href && now - lastCta.at < 800) return; // click + window.open double-fire
     lastCta = { href: href, at: now };
@@ -151,7 +164,7 @@
   var pending = 0;
   function flushEngagement() {
     if (visibleSince) { pending += Date.now() - visibleSince; visibleSince = 0; }
-    if (pending >= 500) {
+    if (pending >= 500 && confirmed) {
       var e = base('page_leave');
       e.engaged_ms = Math.round(pending);
       pending = 0;
@@ -169,5 +182,22 @@
     site: SITE
   };
 
-  send(base('page_view'), false);
+  // ---- human gate: the page view is counted only after a real-person signal
+  // (touch / mouse / scroll / key) or 8 s of visible time. Datacenter crawlers that
+  // run a full Chrome load the page and leave without any of these, so they are
+  // never counted. Clicks always pass (pointerdown fires first).
+  var HUMAN_EVENTS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  var visibleMs = 0, visTimer = 0;
+  function human() {
+    if (confirmed) return;
+    confirmed = true;
+    for (var i = 0; i < HUMAN_EVENTS.length; i++) window.removeEventListener(HUMAN_EVENTS[i], human, true);
+    if (visTimer) clearInterval(visTimer);
+    send(base('page_view'), false);
+  }
+  for (var i = 0; i < HUMAN_EVENTS.length; i++) window.addEventListener(HUMAN_EVENTS[i], human, { capture: true, passive: true });
+  visTimer = setInterval(function () {
+    if (document.visibilityState === 'visible') visibleMs += 1000;
+    if (visibleMs >= 8000) human();
+  }, 1000);
 })();
